@@ -1,26 +1,45 @@
 #include <iostream>
 #include "raylib.h"
 
-const int WINDOW_HEIGHT = 450;
-const int WINDOW_WIDTH = 800;
-const int FPS = 60;
+const int screenWidth = 1280;
+const int screenHeight = 720;
+
+
 
 int main() {
 
-	InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "SAL SAYS");
+	InitWindow(screenWidth, screenHeight, "SAL SAYS");
 
-	SetTargetFPS(FPS);
+	int gap = 50;
+	int num_rects = 4;
 
+	int total_gap_width = gap * (num_rects + 1);
+	int available_width = screenWidth - total_gap_width;	
+
+	int rectWidth = available_width / num_rects;
+	int rectHeight = 250;
+
+	int rectY = (screenHeight - rectHeight) / 2 + 100;
+
+	int stride = rectWidth + gap;
+
+	SetTargetFPS(60);
 
 	while (!WindowShouldClose()) {
 
+		// --- UPDATE HERE ---
+
 		BeginDrawing();
-		ClearBackground(GRAY);
-		DrawText("HELLO WELCOME TO GAME DEV", 0 , 0, 20, DARKBLUE);
-		//TODO : DRAW A RECTANGLE WITH DIFFERENT COLORS
+
+		ClearBackground(DARKGRAY);
+
+		DrawRectangle(gap, rectY, rectWidth, rectHeight, BLUE);
+		DrawRectangle(gap + stride * 1, rectY, rectWidth, rectHeight, GREEN);
+		DrawRectangle(gap + stride * 2, rectY, rectWidth, rectHeight, RED);
+		DrawRectangle(gap + stride * 3, rectY, rectWidth, rectHeight, YELLOW);
+		
 		//TODO : HANDLE MOUSES CLICK!
-
-
+		//MAKE IT ORGANIZE THE VARIABLES FOR EACH RECTANGLE.
 
 		EndDrawing();
 	}
