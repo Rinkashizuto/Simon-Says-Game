@@ -1,27 +1,21 @@
 #include <iostream>
 #include "raylib.h"
-
-const int screenWidth = 1280;
-const int screenHeight = 720;
-
+#include "parameters.h"
 
 
 int main() {
 
 	InitWindow(screenWidth, screenHeight, "SAL SAYS");
 
-	int gap = 50;
-	int num_rects = 4;
 
-	int total_gap_width = gap * (num_rects + 1);
-	int available_width = screenWidth - total_gap_width;	
+	Rectangle BoxA, BoxB, BoxC, BoxD, CursorBox;
 
-	int rectWidth = available_width / num_rects;
-	int rectHeight = 250;
+	BoxA = { gap, rectY, rectWidth, rectHeight };
+	BoxB = { gap + stride * 1, rectY, rectWidth, rectHeight };
+	BoxC = { gap + stride * 2, rectY, rectWidth, rectHeight };
+	BoxD = { gap + stride * 3, rectY, rectWidth, rectHeight };
+	CursorBox.width = 32, CursorBox.height = 32;
 
-	int rectY = (screenHeight - rectHeight) / 2 + 100;
-
-	int stride = rectWidth + gap;
 
 	SetTargetFPS(60);
 
@@ -29,17 +23,24 @@ int main() {
 
 		// --- UPDATE HERE ---
 
+		CursorBox.x = GetMouseX() - CursorBox.width / 2;
+		CursorBox.y = GetMouseY() - CursorBox.height / 2;
+
+		if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+			
+		}
 		BeginDrawing();
 
 		ClearBackground(DARKGRAY);
 
-		DrawRectangle(gap, rectY, rectWidth, rectHeight, BLUE);
-		DrawRectangle(gap + stride * 1, rectY, rectWidth, rectHeight, GREEN);
-		DrawRectangle(gap + stride * 2, rectY, rectWidth, rectHeight, RED);
-		DrawRectangle(gap + stride * 3, rectY, rectWidth, rectHeight, YELLOW);
+		DrawRectangleRec(BoxA, BLUE);
+		DrawRectangleRec(BoxB, RED);
+		DrawRectangleRec(BoxC, GREEN);
+		DrawRectangleRec(BoxD, YELLOW);
 		
-		//TODO : HANDLE MOUSES CLICK!
-		//MAKE IT ORGANIZE THE VARIABLES FOR EACH RECTANGLE.
+		// MINIMUM GOAL : BE ABLE TO EVENT HANDLE INPUT MOUSE CLICK AND CHANGE RECTANGLE BEHAVIOR ONLY ONE
+		// EXTRA GOAL : DO IT FOR ALL FOUR OF THE BOXES!
+		// PURPOSE : LEARN COLLISION AND INPUT HANDLING
 
 		EndDrawing();
 	}
