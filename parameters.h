@@ -5,7 +5,7 @@ constexpr int SCREEN_WIDTH = 1280;
 constexpr int SCREEN_HEIGHT = 720;
 
 constexpr int BOX_COUNT = 4;
-constexpr int HEART_COUNT = 5;
+int HEART_COUNT = 5;
 
 // LAYOUT SETTINGS
 constexpr float GAP = 50.0f;
